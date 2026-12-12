@@ -1,0 +1,32 @@
+# The paper's comparison target, with its 16-token blocks and nine tasks.
+base: default.yaml
+
+target:
+  checkpoint: qwen3_8b
+
+dataset_drafter:
+  num_prompts: 20000     # Roughly 40 KB of features per token.
+  max_new_tokens: 512
+  generation_batch_size: 16
+
+drafter:
+  block_length: 16
+  context_window: 64
+  width: 1536
+  depth: 5
+  num_heads: 24
+
+drafter_training:
+  num_steps: 100000
+  sequences_per_batch: 16
+  learning_rate: 3.0e-4
+
+arbitrator:
+  width: 512
+  num_heads: 8
+
+evaluation:
+  tasks: [gsm8k, math500, aime25, mbpp, humaneval, livecodebench, mt_bench, alpaca, arena_hard]
+  num_prompts: 80
+  max_new_tokens: 512
+  seeds: [0, 1, 2]

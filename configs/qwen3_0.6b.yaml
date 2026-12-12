@@ -1,0 +1,14 @@
+# Development target: fast iteration on one 24 GB GPU.
+base: default.yaml
+
+target:
+  checkpoint: qwen3_0.6b
+
+dataset_drafter:
+  num_prompts: 10000     # About 10 KB of features per token, 30 GB in total.
+
+evaluation:
+  num_prompts: 10
+
+dataset_arbitrator:
+  num_prefixes: 20000    # The arbitrator overfits badly with 4000.

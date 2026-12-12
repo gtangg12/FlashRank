@@ -1,0 +1,9 @@
+[submodule "third_party/EAGLE"]
+	path = third_party/EAGLE
+	url = https://github.com/SafeAILab/EAGLE.git
+[submodule "third_party/dflash"]
+	path = third_party/dflash
+	url = https://github.com/z-lab/dflash.git
+[submodule "third_party/flashmap"]
+	path = third_party/flashmap
+	url = https://github.com/al-jshen/flashmap.git
